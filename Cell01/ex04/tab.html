@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tab</title>
+    <style>
+        /* จัดให้ตารางอยู่กึ่งกลางหน้าจอและเต็มพื้นที่ตามความเหมาะสม */
+        body {
+            margin: 0;
+            padding: 20px;
+            font-family: sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        table {
+            width: 80%;
+            height: 300px;
+            border-collapse: collapse;
+        }
+
+        td {
+            width: 50%;
+            border: 2px solid #333;
+            text-align: center;
+            font-size: 1.5em;
+            font-weight: bold;
+        }
+
+        /* กำหนดสีให้แต่ละกล่องของตาราง */
+        .box-1 {
+            background-color: #98FB98; /* สีเขียวอ่อน (PaleGreen) */
+            color: #004d00;
+        }
+
+        .box-2 {
+            background-color: #FA8072; /* สีส้มแซลมอน (Salmon) */
+            color: #4d0000;
+        }
+    </style>
+</head>
+<body>
+
+    <table>
+        <tr>
+            <!-- กล่องที่ 1: ข้อความและสีที่เลือก -->
+            <td class="box-1">First cell</td>
+            
+            <!-- กล่องที่ 2: ข้อความและสีที่เลือก -->
+            <td class="box-2">Second cell</td>
+        </tr>
+    </table>
+
+</body>
+</html>
