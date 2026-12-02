@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- ชื่อแท็บเบราว์เซอร์ -->
+    <title>Basics</title>
+    <style>
+        body {
+            background-color: pink; /* พื้นหลังสีชมพู */
+            margin: 0;
+            padding: 20px;
+            font-family: sans-serif;
+        }
+
+        /* ชื่อเรื่องสีขาว ขนาดใหญ่ อยู่ตรงกลาง */
+        h1 {
+            color: white;
+            text-align: center;
+            font-size: 3em;
+            margin-bottom: 40px;
+        }
+
+        /* จัดวางรูปภาพสองรูปให้อยู่เคียงข้างกัน */
+        .shops-container {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .shop-item {
+            text-align: center;
+        }
+
+        .shop-item img {
+            width: 300px;
+            height: 200px;
+            object-fit: cover;
+            display: block;
+            margin-bottom: 10px;
+            border: 2px solid white;
+        }
+
+        .shop-item a {
+            font-size: 1.2em;
+            color: #333;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .shop-item a:hover {
+            text-decoration: underline;
+        }
+
+        /* เส้นแนวนอนแยกหน้าเต็มความกว้างหน้าต่าง */
+        hr {
+            width: 100%;
+            border: none;
+            border-top: 2px solid white;
+            margin: 20px 0;
+        }
+
+        /* ส่วนท้ายหน้า ชิดขวา ตัวเอียง ฟอนต์ monospace */
+        footer {
+            text-align: right;
+            font-style: italic;
+            font-family: monospace;
+            font-size: 1.1em;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ชื่อเรื่องที่มีอักขระพิเศษอย่างน้อย 1 ตัว (!) -->
+    <h1>Welcome to Online Shops!</h1>
+
+    <!-- ส่วนแสดงรูปภาพร้านค้าออนไลน์ 2 ร้านเคียงข้างกัน พร้อมลิงก์ด้านล่าง -->
+    <div class="shops-container">
+        <div class="shop-item">
+            <img src="https://wikimedia.org" alt="Amazon Online Shop" style="background: white; padding: 10px;">
+            <a href="https://amazon.com" target="_blank">Amazon</a>
+        </div>
+
+        <div class="shop-item">
+            <img src="https://wikimedia.org" alt="eBay Online Shop" style="background: white; padding: 10px;">
+            <a href="https://ebay.com" target="_blank">eBay</a>
+        </div>
+    </div>
+
+    <!-- เส้นแนวนอนแบ่งหน้า -->
+    <hr>
+
+    <!-- ลิขสิทธิ์ ชื่อล็อกอิน และปีปัจจุบัน -->
+    <footer>
+        &copy; wil 2026
+    </footer>
+
+</body>
+</html>
