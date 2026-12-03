@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parallax</title>
+    <link rel="stylesheet" href="parallax.css">
+</head>
+<body>
+
+    <!-- ส่วนที่ 1: รูปภาพพื้นหลังแรก พร้อมข้อความตรงกลาง -->
+    <section class="parallax img-1">
+        <div class="caption">
+            <span>SCROLL DOWN</span>
+        </div>
+    </section>
+
+    <!-- ส่วนที่ 2: บล็อกสีดำตรงกลาง พร้อมข้อความ -->
+    <section class="black-block">
+        <p>Welcome to the Parallax Experience</p>
+    </section>
+
+    <!-- ส่วนที่ 3: รูปภาพพื้นหลังที่สอง พร้อมข้อความตรงกลาง -->
+    <section class="parallax img-2">
+        <div class="caption">
+            <span>THE END</span>
+        </div>
+    </section>
+
+</body>
+</html>
+
+/* รีเซ็ตขอบหน้าจอและบังคับความสูงให้เต็ม 100% */
+body, html {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    font-family: sans-serif;
+}
+
+/* ตั้งค่าหลักสำหรับเอฟเฟกต์ Parallax */
+.parallax {
+    height: 100vh; /* เต็มความสูงหน้าจอ */
+    background-attachment: fixed; /* หัวใจสำคัญ: ล็อกภาพพื้นหลังให้อยู่กับที่เวลาเลื่อนจอ */
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    
+    /* จัดข้อความให้อยู่กึ่งกลางทั้งแนวตั้งและแนวนอน */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* รูปภาพที่ 1 (สามารถเปลี่ยน URL เป็นไฟล์รูปในเครื่องคุณได้) */
+.img-1 {
+    background-image: url("https://unsplash.com");
+}
+
+/* รูปภาพที่ 2 (สามารถเปลี่ยน URL เป็นไฟล์รูปในเครื่องคุณได้) */
+.img-2 {
+    background-image: url("https://unsplash.com");
+}
+
+/* ตกแต่งข้อความตรงกลางภาพ */
+.caption span {
+    background-color: rgba(0, 0, 0, 0.7);
+    color: #fff;
+    padding: 18px 36px;
+    font-size: 24px;
+    letter-spacing: 6px;
+    text-transform: uppercase;
+}
+
+/* ส่วนบล็อกสีดำตรงกลาง */
+.black-block {
+    background-color: #000000;
+    color: #ffffff;
+    min-height: 400px; /* ความสูงของบล็อกสีดำ */
+    padding: 50px 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    font-size: 22px;
+    letter-spacing: 2px;
+}
