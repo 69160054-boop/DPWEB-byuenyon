@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Profile Card</title>
+    <link rel="stylesheet" href="card.css">
+</head>
+<body>
+
+    <div class="card">
+        <!-- หัวข้อด้านบนสุดของการ์ด -->
+        <h2 class="card-header">User Profile Card</h2>
+
+        <!-- ตารางแบบโปร่งใส (ไม่มีเส้นขอบ) สำหรับจัดเรียงข้อมูล -->
+        <table>
+            <tr>
+                <td>
+                    <!-- รูปโปรไฟล์ -->
+                    <img class="profile-pic" src="https://unsplash.com" alt="Profile Picture">
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <!-- ชื่อล็อกอินใต้รูปภาพ -->
+                    <h3 class="login">wil</h3>
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <!-- คำอธิบายสั้นๆ 2-3 คำ -->
+                    <p class="description">Web Developer Student</p>
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <!-- รูปภาพไอคอนโซเชียลมีเดียขนาดเล็กเรียงกัน -->
+                    <div class="socials">
+                        <a href="#"><img src="https://flaticon.com" alt="GitHub"></a>
+                        <a href="#"><img src="https://flaticon.com" alt="LinkedIn"></a>
+                        <a href="#"><img src="https://flaticon.com" alt="Twitter"></a>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <!-- ปุ่ม Contact ด้านล่างสุด -->
+                    <button class="contact-btn" onclick="alert('Contacting wil...')">Contact</button>
+                </td>
+            </tr>
+        </table>
+    </div>
+
+</body>
+</html>
+
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #f0f2f5;
+    font-family: Arial, sans-serif;
+}
+
+.card {
+    background-color: #ffffff;
+    width: 320px;
+    border-radius: 12px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+    overflow: hidden;
+    text-align: center;
+}
+
+.card-header {
+    background-color: #2b2d42;
+    color: #ffffff;
+    margin: 0;
+    padding: 16px;
+    font-size: 1.25rem;
+}
+
+/* ตารางแบบโปร่งใส (ไม่มีเส้นขอบ) */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    border: none;
+}
+
+td {
+    border: none;
+    padding: 8px 16px;
+    text-align: center;
+}
+
+.profile-pic {
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-top: 12px;
+    border: 3px solid #2b2d42;
+}
+
+.login {
+    margin: 4px 0 0 0;
+    font-size: 1.5rem;
+    color: #222;
+}
+
+.description {
+    margin: 0;
+    color: #666;
+    font-size: 0.95rem;
+}
+
+.socials {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin: 8px 0;
+}
+
+.socials img {
+    width: 24px;
+    height: 24px;
+    transition: transform 0.2s ease;
+}
+
+.socials img:hover {
+    transform: scale(1.15);
+}
+
+/* ปุ่ม Contact ด้านล่าง */
+tr:last-child td {
+    padding: 16px 0 0 0;
+}
+
+.contact-btn {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    background-color: #2b2d42;
+    color: white;
+    font-size: 1.05rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.contact-btn:hover {
+    background-color: #d90429;
+}
