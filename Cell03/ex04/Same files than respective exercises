@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Change Background (jQuery)</title>
+    <script src="https://jquery.com"></script>
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: background-color 0.3s ease;
+        }
+        button {
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            border: 2px solid #333;
+            border-radius: 8px;
+            background-color: white;
+        }
+    </style>
+</head>
+<body>
+
+    <button id="colorBtn">Click me!</button>
+
+    <script>
+        $(document).ready(function() {
+            function getRandomColor() {
+                const r = Math.floor(Math.random() * 256);
+                const g = Math.floor(Math.random() * 256);
+                const b = Math.floor(Math.random() * 256);
+                return `rgb(${r}, ${g}, ${b})`;
+            }
+
+            $('#colorBtn').on('click', function() {
+                $('body').css('background-color', getRandomColor());
+            });
+        });
+    </script>
+
+</body>
+</html>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Balloon (jQuery)</title>
+    <script src="https://jquery.com"></script>
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #f4f4f9;
+        }
+        #balloon {
+            width: 200px;
+            height: 200px;
+            background-color: red;
+            border-radius: 50%;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="balloon"></div>
+
+    <script>
+        $(document).ready(function() {
+            const colors = ['red', 'green', 'blue'];
+            let colorIndex = 0;
+            let size = 200;
+
+            function updateBalloon() {
+                $('#balloon').css({
+                    'width': size + 'px',
+                    'height': size + 'px',
+                    'background-color': colors[colorIndex]
+                });
+            }
+
+            $('#balloon').on('click', function() {
+                size += 10;
+                colorIndex = (colorIndex + 1) % colors.length;
+
+                if (size > 420) {
+                    size = 200;
+                    colorIndex = 0;
+                }
+                updateBalloon();
+            });
+
+            $('#balloon').on('mouseleave', function() {
+                if (size > 200) {
+                    size -= 5;
+                }
+                colorIndex = (colorIndex - 1 + colors.length) % colors.length;
+                updateBalloon();
+            });
+        });
+    </script>
+
+</body>
+</html>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculator (jQuery)</title>
+    <script src="https://jquery.com"></script>
+    <style>
+        body {
+            font-family: sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #f4f4f9;
+        }
+        form {
+            display: flex;
+            gap: 10px;
+            background: white;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        input, select {
+            padding: 10px;
+            font-size: 1rem;
+        }
+    </style>
+</head>
+<body>
+
+    <form id="calcForm">
+        <input type="text" id="leftMember" placeholder="Left member">
+        <select id="operator">
+            <option value="+">+</option>
+            <option value="-">-</option>
+            <option value="*">*</option>
+            <option value="/">/</option>
+            <option value="%">%</option>
+        </select>
+        <input type="text" id="rightMember" placeholder="Right member">
+        <input type="submit" value="Try me!">
+    </form>
+
+    <script>
+        $(document).ready(function() {
+            function isPositiveInteger(value) {
+                return /^\d+$/.test($.trim(value));
+            }
+
+            $('#calcForm').on('submit', function(event) {
+                event.preventDefault();
+
+                const leftRaw = $('#leftMember').val();
+                const rightRaw = $('#rightMember').val();
+                const operator = $('#operator').val();
+
+                if (!isPositiveInteger(leftRaw) || !isPositiveInteger(rightRaw)) {
+                    alert('Error :(');
+                    return;
+                }
+
+                const left = parseInt($.trim(leftRaw), 10);
+                const right = parseInt($.trim(rightRaw), 10);
+
+                if ((operator === '/' || operator === '%') && right === 0) {
+                    alert("It's over 9000!");
+                    console.log("It's over 9000!");
+                    return;
+                }
+
+                let result;
+                switch (operator) {
+                    case '+': result = left + right; break;
+                    case '-': result = left - right; break;
+                    case '*': result = left * right; break;
+                    case '/': result = left / right; break;
+                    case '%': result = left % right; break;
+                }
+
+                alert(result);
+                console.log(result);
+            });
+        });
+    </script>
+
+</body>
+</html>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To do or not to do (jQuery)</title>
+    <script src="https://jquery.com"></script>
+    <style>
+        body {
+            font-family: sans-serif;
+            background-color: #f4f4f9;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding-top: 50px;
+            margin: 0;
+        }
+        #newBtn {
+            padding: 12px 28px;
+            font-size: 1rem;
+            font-weight: bold;
+            background-color: #2b2d42;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-bottom: 20px;
+        }
+        #ft_list {
+            width: 350px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        #ft_list div {
+            background-color: white;
+            padding: 15px;
+            border-radius: 6px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+            cursor: pointer;
+            word-wrap: break-word;
+        }
+        #ft_list div:hover {
+            background-color: #ffe5ec;
+            text-decoration: line-through;
+        }
+    </style>
+</head>
+<body>
+
+    <button id="newBtn">New</button>
+    <div id="ft_list"></div>
+
+    <script src="todo.js"></script>
+</body>
+</html>
+
+$(document).ready(function() {
+    const COOKIE_NAME = 'ft_todo_list';
+
+    function saveCookies() {
+        const items = [];
+        $('#ft_list div').each(function() {
+            items.push($(this).text());
+        });
+
+        const jsonStr = encodeURIComponent(JSON.stringify(items));
+        const date = new Date();
+        date.setTime(date.getTime() + (7 * 24 * 60 * 60 * 1000));
+        document.cookie = `${COOKIE_NAME}=${jsonStr}; expires=${date.toUTCString()}; path=/; SameSite=Lax`;
+    }
+
+    function getCookie(name) {
+        const cookies = document.cookie.split('; ');
+        for (let i = 0; i < cookies.length; i++) {
+            const parts = cookies[i].split('=');
+            if (parts[0] === name) {
+                return decodeURIComponent(parts.slice(1).join('='));
+            }
+        }
+        return null;
+    }
+
+    function addTodoElement(text, save = true) {
+        const $div = $('<div></div>').text(text);
+
+        $div.on('click', function() {
+            if (confirm('Do you want to remove this TO DO?')) {
+                $(this).remove();
+                saveCookies();
+            }
+        });
+
+        $('#ft_list').prepend($div);
+
+        if (save) {
+            saveCookies();
+        }
+    }
+
+    // Load saved cookies on startup
+    const savedData = getCookie(COOKIE_NAME);
+    if (savedData) {
+        try {
+            const items = JSON.parse(savedData);
+            for (let i = items.length - 1; i >= 0; i--) {
+                addTodoElement(items[i], false);
+            }
+        } catch (e) {
+            console.error('Failed to parse cookie data', e);
+        }
+    }
+
+    // Create new TO DO
+    $('#newBtn').on('click', function() {
+        const task = prompt('Enter a new TO DO:');
+        if (task !== null && $.trim(task) !== '') {
+            addTodoElement($.trim(task), true);
+        }
+    });
+});
